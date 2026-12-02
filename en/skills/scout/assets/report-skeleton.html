@@ -4,11 +4,12 @@
   This file only defines styles and block types — the section structure is decided by the question at hand; do not copy the section count of a previous report.
   Four block types:
     1. Framing     .mm (mental-model diagram) + .journey (journey moments table)
-    2. Case cards  .shots > .shot (screenshot + caption), preceded by .lens (three-line annotation)
+    2. Case cards  .shots > .shot (screenshot + caption), preceded by .lens (four-line annotation)
     3. Option cards .opt (.opt.rec is the recommended one)
     4. Edge-case list .edge
   Plus .callout (.good / .warn) for conclusions and warnings.
-  Screenshots go in a -assets/ folder named after this file, referenced by relative path.
+  Evidence labels .lab (.src Source / .inf Inference / .ex Illustration); the legend sits in .legend at the top.
+  Screenshots go in a -assets/ folder named after this file, referenced by relative path. Clicking a shot enlarges it in the page (#lb and the script at the end) — don't wrap images in links.
 -->
 <html lang="en">
 <head>
@@ -71,11 +72,22 @@
   .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 24px; margin: 24px 0 8px; }
   .shots.mobile { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
   .shot { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
-  .shot a.img { display: block; position: relative; }
-  .shot a.img::after { content: "Open original source"; position: absolute; inset: auto 0 0 0; background: rgba(0,0,0,.72);
-    color: #fff; font-size: 12px; padding: 6px 10px; opacity: 0; transition: opacity .15s; }
-  .shot a.img:hover::after { opacity: 1; }
-  .shot img { width: 100%; display: block; background: #f2f0ec; }
+  .shot img { width: 100%; display: block; background: #f2f0ec; cursor: zoom-in; }
+  .shot img:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  /* Click a shot to enlarge it in the page; no navigation */
+  #lb { position: fixed; inset: 0; background: rgba(0,0,0,.88); display: flex; align-items: center; justify-content: center;
+    cursor: zoom-out; z-index: 99; padding: 16px; }
+  #lb[hidden] { display: none; }
+  #lb img { max-width: 100%; max-height: 100%; border-radius: 6px; }
+  /* Evidence labels */
+  .lab { display: inline-block; font-size: 11px; font-weight: 700; line-height: 1; padding: 3px 6px; border-radius: 4px;
+    margin-right: 6px; vertical-align: 2px; white-space: nowrap; }
+  .lab.src { background: var(--good-soft); color: var(--good); }
+  .lab.inf { background: var(--warn-soft); color: var(--warn); }
+  .lab.ex { background: var(--line); color: var(--ink-soft); }
+  .legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0 24px; }
+  .legend div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; font-size: 14px; }
+  .legend p { margin: 6px 0 0; color: var(--ink-soft); }
   .shot figcaption { padding: 14px 16px 16px; font-size: 14.5px; color: var(--ink-soft); border-top: 1px solid var(--line); }
   .shot .app { display: block; font-weight: 650; color: var(--ink); font-size: 14px; margin-bottom: 5px; }
   .shot .app a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
@@ -135,8 +147,23 @@
   <p class="eyebrow">Competitive analysis · For design discussion</p>
   <h1>[One sentence: what decision this report exists to settle]</h1>
   <p class="lede">[Lead with the frame: what problem these products solve for the user, what the picture in the user's head looks like, which moments they pass through. Then say how each competitor's design will be evaluated within that frame.]</p>
-  <p class="meta">Sources: [Mobbin / other] · Scanned N screens, selected M · Linked to [ticket or spec link]</p>
+  <p class="meta">Sources: [Mobbin / papers / industry reports / adjacent fields] · Scanned N screens, selected M cases in K groups · Linked to [ticket or spec link]</p>
 </header>
+
+<!-- Opening: Background / Tension / Conclusion -->
+<div class="callout">
+  <p><b>Background</b>: [The product context, who the users are, what they use it for]</p>
+  <p><b>Tension</b>: [Which of the user's questions the current approach can't answer]</p>
+  <p><b>Conclusion</b>: [This report's recommendation, in one or two sentences]</p>
+</div>
+
+<h3>How to read this report</h3>
+<div class="legend">
+  <div><span class="lab src">Source</span><b>Stated by an outside source</b><p>Linked, and the page was opened and checked on [date].</p></div>
+  <div><span class="lab inf">Inference</span><b>My synthesis or judgment</b><p>No source says this directly; it connects several sources.</p></div>
+  <div><span class="lab ex">Illustration</span><b>My own drawing or example</b><p>Not a live screen, and not any product's real data.</p></div>
+</div>
+<p class="meta">Not found or not yet verified: [e.g. no interviews done, no quantitative data, no public material on a product]</p>
 
 <nav class="toc">
   <h4>What this report answers</h4>
@@ -214,14 +241,13 @@
   <span><b>Assumes the user thinks:</b> [the mental model it presupposes]</span>
   <span><b>Where it speaks in the journey:</b> [map back to the moment numbers above]</span>
   <span><b>What happens when the assumption fails:</b> [failure scenario — concrete enough to picture]</span>
+  <span><b>In our context:</b> [whether the assumption holds and on what evidence; if it holds, how to transform it (what changes, what stays); if not, say it is not adopted]</span>
 </p>
 
 <div class="shots"><!-- for mobile screenshots use class="shots mobile" -->
   <figure class="shot">
-    <a class="img" href="[original source URL]" target="_blank" rel="noopener">
-      <img src="[report filename]-assets/[filename].webp" alt="[Describe what's visible on the screen]">
-    </a>
-    <figcaption><span class="app"><a href="[original source URL]">[Product name]</a></span>[What this shot shows and which details deserve attention. Mark which parts are observed on screen and which are inference.]</figcaption>
+    <img src="[report filename]-assets/[filename].webp" alt="[Describe what's visible on the screen]">
+    <figcaption><span class="app"><a href="[original source URL]" target="_blank" rel="noopener">[Product name]</a> · [State: rest / hover / opened]</span><span class="lab src">Source</span>[The actual text, numbers and buttons visible on screen.]<span class="lab inf">Inference</span>[The behavior or intent inferred from this shot.]</figcaption>
   </figure>
 </div>
 
@@ -289,6 +315,7 @@
 <p class="section-q">Left for whoever extends this research later — and so coverage can be audited.</p>
 <ul>
   <li>[Search angle one] — what was found, what was discarded, and why</li>
+  <li>Coverage: N live products, N papers or user studies, N industry reports or first-hand articles, N adjacent-field cases; M cases in total, in K groups</li>
 </ul>
 <div class="callout">
   <strong>Result of the counter-evidence pass</strong>
@@ -296,9 +323,25 @@
 </div>
 
 <footer>
-  <p>Screenshots are the property of their respective products, used here for internal design discussion only. Each shot's source link is on the product name in its caption.</p>
+  <p>Screenshots are the property of their respective products, used here for internal design discussion only. Click a shot to enlarge it in the page; each shot's source link is on the product name in its caption.</p>
 </footer>
 
 </div>
+
+<div id="lb" hidden></div>
+<script>
+  // Enlarge a shot in the page: click or Esc closes, Enter also opens
+  (function () {
+    var lb = document.getElementById('lb'), big = lb.appendChild(document.createElement('img'));
+    document.querySelectorAll('.shot img').forEach(function (i) {
+      i.tabIndex = 0;
+      function open() { big.src = i.src; big.alt = i.alt; lb.hidden = false; }
+      i.addEventListener('click', open);
+      i.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(); });
+    });
+    lb.addEventListener('click', function () { lb.hidden = true; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.hidden = true; });
+  })();
+</script>
 </body>
 </html>
