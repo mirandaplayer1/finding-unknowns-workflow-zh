@@ -4,11 +4,12 @@
   這份檔案只定樣式與區塊型別，章節結構由題目決定——不要照抄上一份報告的節數。
   四種區塊：
     1. 框架區   .mm（心智模型圖） + .journey（旅程時刻表）
-    2. 案例卡   .shots > .shot（截圖 + 圖說），前面配 .lens（三行標註）
+    2. 案例卡   .shots > .shot（截圖 + 圖說），前面配 .lens（四行標註）
     3. 方向卡   .opt（.opt.rec 是建議的那個）
     4. 邊界清單 .edge
   另有 .callout（.good / .warn）放結論與警告。
-  截圖放在與本檔同名的 -assets/ 資料夾，相對路徑引用。
+  出處標記 .lab（.src 來源／.inf 推論／.ex 示意），圖例放在開頭的 .legend。
+  截圖放在與本檔同名的 -assets/ 資料夾，相對路徑引用。點圖在頁內放大（頁尾的 #lb 與 script），不要把圖包進連結。
 -->
 <html lang="zh-Hant">
 <head>
@@ -71,11 +72,22 @@
   .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 24px; margin: 24px 0 8px; }
   .shots.mobile { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
   .shot { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
-  .shot a.img { display: block; position: relative; }
-  .shot a.img::after { content: "開啟原始來源"; position: absolute; inset: auto 0 0 0; background: rgba(0,0,0,.72);
-    color: #fff; font-size: 12px; padding: 6px 10px; opacity: 0; transition: opacity .15s; }
-  .shot a.img:hover::after { opacity: 1; }
-  .shot img { width: 100%; display: block; background: #f2f0ec; }
+  .shot img { width: 100%; display: block; background: #f2f0ec; cursor: zoom-in; }
+  .shot img:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  /* 點圖在頁內放大，不跳轉 */
+  #lb { position: fixed; inset: 0; background: rgba(0,0,0,.88); display: flex; align-items: center; justify-content: center;
+    cursor: zoom-out; z-index: 99; padding: 16px; }
+  #lb[hidden] { display: none; }
+  #lb img { max-width: 100%; max-height: 100%; border-radius: 6px; }
+  /* 出處標記 */
+  .lab { display: inline-block; font-size: 11px; font-weight: 700; line-height: 1; padding: 3px 6px; border-radius: 4px;
+    margin-right: 6px; vertical-align: 2px; white-space: nowrap; }
+  .lab.src { background: var(--good-soft); color: var(--good); }
+  .lab.inf { background: var(--warn-soft); color: var(--warn); }
+  .lab.ex { background: var(--line); color: var(--ink-soft); }
+  .legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0 24px; }
+  .legend div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; font-size: 14px; }
+  .legend p { margin: 6px 0 0; color: var(--ink-soft); }
   .shot figcaption { padding: 14px 16px 16px; font-size: 14.5px; color: var(--ink-soft); border-top: 1px solid var(--line); }
   .shot .app { display: block; font-weight: 650; color: var(--ink); font-size: 14px; margin-bottom: 5px; }
   .shot .app a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
@@ -135,8 +147,23 @@
   <p class="eyebrow">競品分析 · 供設計討論用</p>
   <h1>【一句話說出這份報告要解決什麼決定】</h1>
   <p class="lede">【先說框架：這些產品在替使用者解決什麼問題、使用者腦中的想像長什麼樣、他會經過哪些時刻。再說每個競品設計會怎麼被放進這個框架評估。】</p>
-  <p class="meta">來源：【Mobbin / 其他】· 掃過 N 個畫面，選出 M 張 · 對應【ticket 或規格連結】</p>
+  <p class="meta">來源：【Mobbin / 論文 / 業界報告 / 相鄰領域】· 掃過 N 個畫面，選出 M 個案例，分成 K 組 · 對應【ticket 或規格連結】</p>
 </header>
+
+<!-- 開頭三段：背景／衝突／結論 -->
+<div class="callout">
+  <p><b>背景</b>：【產品情境、使用者是誰、他們用它來做什麼】</p>
+  <p><b>衝突</b>：【現在的做法答不了使用者的哪個問題】</p>
+  <p><b>結論</b>：【這份報告的建議，一到兩句】</p>
+</div>
+
+<h3>怎麼讀這份報告</h3>
+<div class="legend">
+  <div><span class="lab src">來源</span><b>外部寫明的事</b><p>附連結，並在【日期】開過原頁核對。</p></div>
+  <div><span class="lab inf">推論</span><b>我的整理或判斷</b><p>沒有來源直接這樣說，是把幾個來源連起來得出的。</p></div>
+  <div><span class="lab ex">示意</span><b>我畫的圖或範例</b><p>不是實機畫面，也不是哪個產品的真實資料。</p></div>
+</div>
+<p class="meta">沒查到的與還沒驗證的：【例如尚未做訪談、沒有量化數據、某產品找不到公開資料】</p>
 
 <nav class="toc">
   <h4>這份報告回答什麼</h4>
@@ -214,14 +241,13 @@
   <span><b>假設使用者這樣想：</b>【它預設的心智模型】</span>
   <span><b>在旅程的哪一步發言：</b>【對回上面的時刻編號】</span>
   <span><b>假設落空時會怎樣：</b>【失效情境，要具體到能想像畫面】</span>
+  <span><b>放到我們的情境：</b>【這個假設成不成立、證據是什麼；成立要怎麼轉化（改掉什麼、保留什麼），不成立就寫不採用】</span>
 </p>
 
 <div class="shots"><!-- 手機截圖改用 class="shots mobile" -->
   <figure class="shot">
-    <a class="img" href="【原始來源網址】" target="_blank" rel="noopener">
-      <img src="【報告檔名】-assets/【檔名】.webp" alt="【描述畫面上看得到什麼】">
-    </a>
-    <figcaption><span class="app"><a href="【原始來源網址】">【產品名】</a></span>【這張圖在講什麼、值得注意的細節。標明哪些是畫面上觀察到的、哪些是推論。】</figcaption>
+    <img src="【報告檔名】-assets/【檔名】.webp" alt="【描述畫面上看得到什麼】">
+    <figcaption><span class="app"><a href="【原始來源網址】" target="_blank" rel="noopener">【產品名】</a> · 【狀態：rest／hover／點開後】</span><span class="lab src">來源</span>【畫面上看得到的實際文字、數字、按鈕。】<span class="lab inf">推論</span>【從這張圖推出來的行為或意圖。】</figcaption>
   </figure>
 </div>
 
@@ -289,6 +315,7 @@
 <p class="section-q">留給之後要延伸研究的人，也讓覆蓋度可以被檢驗。</p>
 <ul>
   <li>【搜尋角度一】——找到什麼、淘汰了什麼、為什麼</li>
+  <li>覆蓋度：產品實機 N 個、論文或使用者研究 N 篇、業界報告或一手文章 N 篇、相鄰領域 N 個；共 M 個案例，分成 K 組</li>
 </ul>
 <div class="callout">
   <strong>反例盤的結果</strong>
@@ -296,9 +323,25 @@
 </div>
 
 <footer>
-  <p>截圖版權屬各原始產品，僅供內部設計討論。每張圖的來源連結在圖說的產品名稱上。</p>
+  <p>截圖版權屬各原始產品，僅供內部設計討論。點圖可在頁內放大；每張圖的來源連結在圖說的產品名稱上。</p>
 </footer>
 
 </div>
+
+<div id="lb" hidden></div>
+<script>
+  // 點圖在頁內放大：點一下或按 Esc 關閉，鍵盤 Enter 也能開
+  (function () {
+    var lb = document.getElementById('lb'), big = lb.appendChild(document.createElement('img'));
+    document.querySelectorAll('.shot img').forEach(function (i) {
+      i.tabIndex = 0;
+      function open() { big.src = i.src; big.alt = i.alt; lb.hidden = false; }
+      i.addEventListener('click', open);
+      i.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(); });
+    });
+    lb.addEventListener('click', function () { lb.hidden = true; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.hidden = true; });
+  })();
+</script>
 </body>
 </html>
